@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Area Zoom",
+  "version": "1.0.0",
+  "description": "Select a rectangular area on a YouTube video (like Snipping Tool) and zoom into it, filling the player while keeping aspect ratio.",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "YouTube Area Zoom (click to select an area) — Alt+Shift+Z",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-area-zoom": {
+      "suggested_key": { "default": "Alt+Shift+Z" },
+      "description": "Start/cancel area selection for zoom"
+    },
+    "reset-zoom": {
+      "suggested_key": { "default": "Alt+Shift+X" },
+      "description": "Reset video zoom to normal"
+    }
+  }
+}
